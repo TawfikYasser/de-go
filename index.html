@@ -1,0 +1,328 @@
+<!-- OPEN SOURCE -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DE Roadmap · Tawfik Yasser</title>
+<meta name="description" content="A five-phase data engineering roadmap curated by Tawfik Yasser.">
+<meta name="theme-color" content="#0a0e14">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DE Roadmap">
+<style>
+:root{--bg:#0a0e14;--panel:#111823;--line:#223044;--txt:#e6edf6;--mut:#8b9bb1;--ok:#3ddc97;--run:#ffb454;--acc:#4cc9f0;--mono:ui-monospace,"JetBrains Mono",SFMono-Regular,Menlo,Consolas,monospace}
+:root[data-theme=light]{--bg:#f4f6fa;--panel:#fff;--line:#d9e0ea;--txt:#111a27;--mut:#5b6a7f;--ok:#0f8a58;--run:#a66300;--acc:#0b72a8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at top,transparent,var(--bg) 70%);z-index:-1}
+.wrap{max-width:1060px;margin:auto;padding:0 16px calc(48px + env(safe-area-inset-bottom))}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.btn{cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 12px;font:13px var(--mono);color:var(--txt)}
+button:hover{border-color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) 0 14px}
+.logo{font:700 14px var(--mono)}.logo b{color:var(--ok)}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.hero{padding:26px 0 18px}
+h1{font-size:clamp(28px,6vw,50px);line-height:1.08;letter-spacing:-1px}
+h1 span{color:var(--acc)}
+.sub{color:var(--mut);max-width:620px;margin:12px 0}
+.author{display:flex;flex-wrap:wrap;gap:8px 16px;font:13px var(--mono);color:var(--mut)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.term{padding:16px;margin:8px 0 16px;font-family:var(--mono);font-size:13px}
+.term .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.term input{flex:1;max-width:280px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.stat{padding:12px 14px}.stat b{display:block;font:700 24px var(--mono)}.stat small{color:var(--mut)}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--ok));transition:width .5s}
+.dag{display:flex;overflow-x:auto;gap:0;padding:18px 0 8px;align-items:center}
+.node{flex:1 0 150px;text-align:left;border-left:4px solid var(--line);padding:10px 12px}
+.node.running{border-left-color:var(--run)}.node.success{border-left-color:var(--ok)}
+.node small{display:block;color:var(--mut)}
+.edge{flex:0 0 22px;height:2px;background:var(--line)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.filters input{flex:1 1 200px}
+section{margin-top:28px;scroll-margin-top:12px}
+.ph{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+h2{font-size:20px}h2 code{font:13px var(--mono);color:var(--acc);margin-right:8px}
+.ph small{font:12px var(--mono);color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px;margin-top:12px}
+.topic{padding:14px}
+h3{font:700 13px var(--mono);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.task{border-top:1px solid var(--line);padding:10px 0}
+.task .main{display:flex;gap:10px;align-items:flex-start}
+.state{flex:0 0 auto;width:84px;padding:3px 0;font-size:11px}
+.task[data-s=running] .state{color:var(--run);border-color:var(--run)}
+.task[data-s=success] .state{color:var(--ok);border-color:var(--ok)}
+.title{flex:1;min-width:0;overflow-wrap:anywhere}
+.kind{display:block;font:11px var(--mono);color:var(--mut)}
+details summary{cursor:pointer;font:11px var(--mono);color:var(--mut);margin-top:6px}
+textarea{width:100%;margin-top:6px;resize:vertical;min-height:60px}
+.log{padding:14px;font:12px var(--mono);color:var(--mut);max-height:180px;overflow:auto}
+footer{margin-top:28px;font:12px var(--mono);color:var(--mut);text-align:center}
+#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--txt);color:var(--bg);padding:8px 14px;border-radius:8px;font:13px var(--mono);opacity:0;pointer-events:none;transition:opacity .3s;max-width:92vw}
+#toast.on{opacity:1}
+[hidden]{display:none!important}
+@media(max-width:620px){.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo"><b>●</b> de_roadmap.dag</div>
+  <div class="tools">
+    <button id="exp">⇩ Export CSV</button>
+    <button id="imp">⇧ Import CSV</button>
+    <button id="install">📱 Install</button>
+    <button id="theme" aria-label="Toggle theme">◐</button>
+    <button id="reset">Reset</button>
+    <input type="file" id="file" accept=".csv,text/csv" hidden>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Data Engineering,<br><span>one DAG at a time.</span></h1>
+  <p class="sub">The path I'd take to learn data engineering: fundamentals first, then distributed systems, then the cloud. Five phases, one task at a time. Build projects as you go.</p>
+  <div class="author">
+    <span>Curated by <strong>Tawfik Yasser</strong>, Data Engineer at OneBank</span>
+    <a href="https://www.linkedin.com/in/tawfikyasser/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a href="https://github.com/TawfikYasser" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</div>
+
+<div class="card term">
+  <div class="row"><span>$ whoami</span><input id="name" dir="auto" placeholder="type your name" maxlength="40" aria-label="Your name"></div>
+  <p id="hello" style="margin:8px 0"></p>
+  <div class="bar" role="progressbar" aria-label="Overall progress" id="pbar"><i id="overall"></i></div>
+</div>
+
+<div class="stats">
+  <div class="card stat"><b id="sPct">0%</b><small>pipeline complete</small></div>
+  <div class="card stat"><b id="sDone">0</b><small>tasks succeeded</small></div>
+  <div class="card stat"><b id="sRun">0</b><small>running now</small></div>
+  <div class="card stat"><b id="sStreak">0</b><small>day streak</small></div>
+</div>
+
+<nav class="dag" id="dag" aria-label="Phases"></nav>
+
+<div class="filters">
+  <input id="q" type="search" placeholder="grep topics and resources…" aria-label="Search">
+  <select id="fs" aria-label="Filter by status">
+    <option value="">all states</option><option value="queued">queued</option><option value="running">running</option><option value="success">success</option>
+  </select>
+  <button id="next">▶ Next task</button>
+</div>
+
+<main id="main"></main>
+
+<section>
+  <div class="ph"><h2><code>logs</code>Activity</h2></div>
+  <div class="card log" id="log"></div>
+</section>
+<footer>Progress stays in this browser. Export a CSV to back it up or move devices.</footer>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+const YT='https://www.youtube.com/';
+const PL=YT+'playlist?list=';
+// [id, kind, title, url]
+const PHASES=[
+ {name:'Foundations',topics:[
+  ['SQL',[['sql1','course','StrataScratch: Comprehensive SQL','https://www.stratascratch.com/learn/comprehensive-sql'],['sql2','tutorial','DataLemur SQL Tutorial','https://datalemur.com/sql-tutorial'],['sql3','video','SQL video course',YT+'watch?v=kb-_GbpH3sQ']]],
+  ['Databases',[['db1','channel','TechVault',YT+'@TechVault_']]],
+  ['Python',[['py1','video','Python video, part 1',YT+'watch?v=XKQaCF_Om8o'],['py2','video','Python video, part 2',YT+'watch?v=mlbe7Vxr7yA']]],
+  ['Linux',[['lx1','video','Linux video course',YT+'watch?v=gojeTqXdBH0&t=8420s&pp=0gcJCd4KAYcqIYzv']]]]},
+ {name:'Modeling & Batch',topics:[
+  ['Data Modeling / Warehouse',[['dm1','playlist','Data modeling & warehousing playlist',PL+'PLxNoJq6k39G_R3AA108CLE8w6n_CCCmDf'],['dm2','book','The Data Warehouse Toolkit (Kimball & Ross)','']]],
+  ['ETL',[['etl1','practice','Build one end-to-end ETL: extract, clean, model, load, rerun safely','']]],
+  ['Hadoop',[['hd1','playlist','Hadoop playlist',PL+'PLxNoJq6k39G8Ak39PDC-oYvp6ZRvIn3Pa'],['hd2','book','Hadoop: The Definitive Guide','']]]]},
+ {name:'Distributed Pipelines',topics:[
+  ['Spark',[['sp1','playlist','Spark playlist',PL+'PLxNoJq6k39G9lTU9A65HwC0uWD-XkqqOi'],['sp2','docs','PySpark documentation','https://spark.apache.org/docs/latest/api/python/']]],
+  ['Airflow',[['af1','video','Airflow videos on YouTube',YT+'results?search_query=apache+airflow+tutorial'],['af2','docs','Apache Airflow documentation','https://airflow.apache.org/docs/']]],
+  ['Kafka',[['kf1','video','Apache Kafka video',YT+'watch?v=x_TFyN9w5wA&pp=ygUMQXBhY2hlIGthZmth'],['kf2','book','Kafka: The Definitive Guide',''],['kf3','docs','Apache Kafka documentation','https://kafka.apache.org/documentation/']]]]},
+ {name:'Systems & Streaming',topics:[
+  ['System Design',[['sd1','playlist','System design series',YT+'watch?v=v0XVtHy86lM&list=PLTRDUPO2OmIkAcnzgg0hi7SpiKVwGro-y&pp=0gcJCcsEOCosWNin'],['sd2','practice','Go deeper with articles and videos','']]],
+  ['Docker',[['dk1','video','Docker video course',YT+'watch?v=PrusdhS2lmo&t=53s']]],
+  ['Flink',[['fl1','book','Stream Processing with Apache Flink (Hueske & Kalavri)',''],['fl2','docs','Apache Flink documentation','https://nightlies.apache.org/flink/flink-docs-stable/']]]]},
+ {name:'Cloud & Modern Stack',topics:[
+  ['Cloud',[['cl1','course','freeCodeCamp cloud courses',YT+'@freecodecamp/search?query=cloud']]],
+  ['Modern tools & concepts',[['md1','practice','Pick a modern tool, build a small proof of concept, note the trade-offs','']]]]},
+ {name:'Capstone Projects',topics:[
+  ['Projects',[['pr1','channel','CodeWithYu: follow along',YT+'@CodeWithYu'],['pr2','practice','Ship one project to GitHub with a README and architecture diagram',''],['pr3','practice','Ship a second project: streaming, containerized, reproducible','']]]]}
+];
+const ALL=PHASES.flatMap((p,i)=>p.topics.flatMap(([topic,items])=>items.map(([id,kind,title,url])=>({id,kind,title,url,topic,phase:i+1}))));
+const IDS=new Set(ALL.map(t=>t.id));
+const STATES=['queued','running','success'];
+const KEY='de_roadmap_v1';
+const $=s=>document.querySelector(s);
+const blank=()=>({name:'',theme:'dark',tasks:{},days:[],log:[]});
+let S=blank(), canSave=true;
+try{S={...blank(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){canSave=false}
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(canSave)toast('Storage blocked: export a CSV to keep progress');canSave=false}}
+function el(tag,props={},...kids){const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n}
+const get=id=>S.tasks[id]||{s:'queued',note:'',at:''};
+const day=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)}
+function log(m){S.log.unshift(`[${new Date().toLocaleString('en-GB')}] ${m}`);S.log=S.log.slice(0,50)}
+function streak(){const set=new Set(S.days),d=new Date();if(!set.has(day(d)))d.setDate(d.getDate()-1);let n=0;while(set.has(day(d))){n++;d.setDate(d.getDate()-1)}return n}
+
+function cycle(t){
+  const cur=get(t.id), s=STATES[(STATES.indexOf(cur.s)+1)%3];
+  S.tasks[t.id]={...cur,s,at:s==='success'?new Date().toISOString():''};
+  const today=day(new Date());if(s!=='queued'&&!S.days.includes(today))S.days.push(today);
+  log(`${t.id} → ${s.toUpperCase()} · ${t.title}`);
+  save();refresh();
+  if(s==='success'&&ALL.filter(x=>x.phase===t.phase).every(x=>get(x.id).s==='success'))toast(`${PHASES[t.phase-1].name} complete ✅`);
+}
+
+function build(){
+  const main=$('#main');main.textContent='';
+  PHASES.forEach((p,i)=>{
+    const grid=el('div',{className:'grid'});
+    p.topics.forEach(([topic,items])=>{
+      const card=el('article',{className:'card topic'},el('h3',{textContent:topic}));
+      items.forEach(([id])=>{
+        const t=ALL.find(x=>x.id===id);
+        const state=el('button',{className:'state'});state.onclick=()=>cycle(t);
+        const title=t.url?el('a',{href:t.url,target:'_blank',rel:'noopener',textContent:t.title+' ↗'}):el('span',{textContent:t.title});
+        const note=el('textarea',{value:get(id).note,placeholder:'What clicked? What broke?',maxLength:2000});
+        note.setAttribute('aria-label','Notes for '+t.title);
+        note.oninput=()=>{S.tasks[id]={...get(id),note:note.value};save()};
+        card.append(el('div',{className:'task',id:'t-'+id},
+          el('div',{className:'main'},state,el('div',{className:'title'},el('span',{className:'kind',textContent:t.kind}),title)),
+          el('details',{},el('summary',{textContent:'notes'}),note)));
+      });
+      grid.append(card);
+    });
+    const label=i<5?`phase_${i+1}`:'capstone';
+    main.append(el('section',{id:'p'+i},
+      el('div',{className:'ph'},el('h2',{},el('code',{textContent:label}),p.name),el('small',{id:'c'+i})),
+      el('div',{className:'bar'},el('i',{id:'b'+i})),grid));
+  });
+}
+
+function refresh(){
+  const done=ALL.filter(t=>get(t.id).s==='success').length, run=ALL.filter(t=>get(t.id).s==='running').length;
+  const pct=Math.round(done/ALL.length*100);
+  $('#sPct').textContent=pct+'%';$('#sDone').textContent=`${done}/${ALL.length}`;$('#sRun').textContent=run;$('#sStreak').textContent=streak();
+  $('#overall').style.width=pct+'%';$('#pbar').setAttribute('aria-valuenow',pct);
+  const who='\u2068'+(S.name.trim()||'engineer')+'\u2069'; // isolate Arabic/mixed-direction names
+  $('#hello').textContent=pct===100?`🏁 ${who}, DAG run succeeded. Now teach someone else.`:done||run?`Welcome back, ${who}. ${ALL.length-done} tasks left in the DAG.`:`Hello, ${who}. Tap a "queued" button to start your first task.`;
+  ALL.forEach(t=>{const row=$('#t-'+t.id),s=get(t.id).s,b=row.querySelector('.state');row.dataset.s=s;b.textContent=s;b.setAttribute('aria-label',`${t.title}: ${s}. Change status`)});
+  const dag=$('#dag');dag.textContent='';
+  PHASES.forEach((p,i)=>{
+    const ts=ALL.filter(t=>t.phase===i+1), d=ts.filter(t=>get(t.id).s==='success').length;
+    const s=d===ts.length?'success':ts.some(t=>get(t.id).s!=='queued')?'running':'queued';
+    $('#c'+i).textContent=`${d}/${ts.length} · ${s}`;$('#b'+i).style.width=d/ts.length*100+'%';
+    const n=el('button',{className:'node '+s},p.name,el('small',{textContent:`${d}/${ts.length} · ${s}`}));
+    n.onclick=()=>$('#p'+i).scrollIntoView();
+    if(i)dag.append(el('span',{className:'edge'}));dag.append(n);
+  });
+  $('#log').textContent='';(S.log.length?S.log:['waiting for first run…']).forEach(l=>$('#log').append(el('div',{textContent:l})));
+  filter();
+}
+
+function filter(){
+  const q=$('#q').value.toLowerCase().trim(), f=$('#fs').value;
+  ALL.forEach(t=>{$('#t-'+t.id).hidden=!((!q||`${t.title} ${t.topic} ${t.kind}`.toLowerCase().includes(q))&&(!f||get(t.id).s===f))});
+  document.querySelectorAll('.topic').forEach(c=>c.hidden=!c.querySelector('.task:not([hidden])'));
+  document.querySelectorAll('main section').forEach(s=>s.hidden=!s.querySelector('.topic:not([hidden])'));
+}
+
+/* ---------- CSV ---------- */
+const HEAD=['id','phase','topic','title','url','status','completed_at','note'];
+// Guard against spreadsheet formula injection, reversibly
+const enc=v=>{v=String(v??'');if(/^'*[=+\-@\t\r]/.test(v))v="'"+v;return `"${v.replace(/"/g,'""')}"`};
+const dec=v=>/^'+[=+\-@\t\r]/.test(v)?v.slice(1):v;
+function toCSV(){
+  const rows=[HEAD,['_learner','','','','','','',S.name],['_days','','','','','','',S.days.join('|')]];
+  ALL.forEach(t=>{const x=get(t.id);rows.push([t.id,t.phase,t.topic,t.title,t.url,x.s,x.at,x.note])});
+  return rows.map(r=>r.map(enc).join(',')).join('\r\n');
+}
+function parseCSV(text){
+  const rows=[];let row=[],c='',q=false;text=text.replace(/^\uFEFF/,'');
+  const sep=/^"?id"?;/.test(text)?';':','; // Excel in some locales re-saves with ;
+  for(let i=0;i<text.length;i++){const ch=text[i];
+    if(q){if(ch==='"'){if(text[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
+    else if(ch==='"')q=true;
+    else if(ch===sep){row.push(c);c=''}
+    else if(ch==='\n'){row.push(c);rows.push(row);row=[];c=''}
+    else if(ch!=='\r')c+=ch}
+  if(c||row.length){row.push(c);rows.push(row)}
+  return rows;
+}
+function fromCSV(text){
+  const [head,...rows]=parseCSV(text);
+  const col=n=>head?head.indexOf(n):-1;
+  if(['id','status','note'].some(n=>col(n)<0))throw new Error('Not a roadmap CSV');
+  const next={...blank(),theme:S.theme,log:S.log};let n=0;
+  rows.forEach(r=>{
+    const id=r[col('id')], note=dec(r[col('note')]||'');
+    if(id==='_learner')next.name=note.slice(0,40);
+    else if(id==='_days')next.days=note.split('|').filter(d=>/^\d{4}-\d\d-\d\d$/.test(d));
+    else if(IDS.has(id)){const s=r[col('status')];next.tasks[id]={s:STATES.includes(s)?s:'queued',note,at:r[col('completed_at')]||''};n++}
+  });
+  if(!n)throw new Error('No matching tasks found');
+  S=next;return n;
+}
+
+$('#exp').onclick=()=>{
+  const slug=S.name.trim().replace(/[^\p{L}\p{N}]+/gu,'-')||'learner';
+  const a=el('a',{href:URL.createObjectURL(new Blob(['\uFEFF'+toCSV()],{type:'text/csv;charset=utf-8'})),download:`de-roadmap-${slug}-${day(new Date())}.csv`});
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast('CSV exported');
+};
+$('#imp').onclick=()=>$('#file').click();
+$('#file').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{
+    if(!confirm('Importing replaces your current progress. Continue?'))return;
+    const n=fromCSV(await f.text());log(`imported ${n} tasks from CSV`);save();$('#name').value=S.name;build();refresh();toast(`Imported ${n} tasks`);
+  }catch(err){toast('Import failed: '+err.message)}
+};
+$('#reset').onclick=()=>{if(!confirm('Delete your name, progress and notes? Export first if unsure.'))return;S={...blank(),theme:S.theme};save();$('#name').value='';build();refresh()};
+$('#name').oninput=e=>{S.name=e.target.value;save();refresh()};
+$('#q').oninput=$('#fs').onchange=filter;
+$('#next').onclick=()=>{
+  const t=ALL.find(t=>get(t.id).s==='running')||ALL.find(t=>get(t.id).s==='queued');
+  if(!t)return toast('Nothing left. Go build something.');
+  $('#q').value='';$('#fs').value='';filter();$('#t-'+t.id).scrollIntoView({block:'center'});$('#t-'+t.id+' .state').focus({preventScroll:true});toast('Next: '+t.title);
+};
+function theme(){document.documentElement.dataset.theme=S.theme;$('meta[name=theme-color]').content=S.theme==='light'?'#f4f6fa':'#0a0e14'}
+$('#theme').onclick=()=>{S.theme=S.theme==='dark'?'light':'dark';save();theme()};
+
+/* ---------- App install (single-file PWA-lite) ---------- */
+function icon(size){
+  const c=el('canvas',{width:size,height:size}),x=c.getContext('2d'),k=size/100;x.scale(k,k);
+  x.fillStyle='#0a0e14';x.fillRect(0,0,100,100);
+  x.strokeStyle='#4cc9f0';x.lineWidth=5;x.beginPath();x.moveTo(24,50);x.lineTo(50,28);x.lineTo(76,50);x.lineTo(50,72);x.closePath();x.stroke();
+  [[24,50],[50,28],[50,72],[76,50]].forEach(([a,b])=>{x.fillStyle='#3ddc97';x.beginPath();x.arc(a,b,9,0,7);x.fill()});
+  return c.toDataURL('image/png');
+}
+try{
+  const big=icon(512);
+  document.head.append(el('link',{rel:'apple-touch-icon',href:icon(180)}),el('link',{rel:'icon',href:big}));
+  if(location.protocol.startsWith('http')){
+    const url=location.href.split('#')[0];
+    const m={name:'DE Roadmap',short_name:'DE Roadmap',start_url:url,display:'standalone',background_color:'#0a0e14',theme_color:'#0a0e14',icons:[{src:icon(192),sizes:'192x192',type:'image/png'},{src:big,sizes:'512x512',type:'image/png'}]};
+    document.head.append(el('link',{rel:'manifest',href:'data:application/manifest+json,'+encodeURIComponent(JSON.stringify(m))}));
+  }
+}catch(e){}
+let prompt_;addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt_=e});
+$('#install').onclick=async()=>{
+  if(prompt_){prompt_.prompt();await prompt_.userChoice;prompt_=null;return}
+  alert(/iphone|ipad/i.test(navigator.userAgent)?'In Safari: tap Share, then "Add to Home Screen".':'Open the browser menu and choose "Install app" or "Add to Home screen". The page must be served over https.');
+};
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('#install').hidden=true;
+
+theme();$('#name').value=S.name;build();refresh();
+</script>
+</body>
+</html>
